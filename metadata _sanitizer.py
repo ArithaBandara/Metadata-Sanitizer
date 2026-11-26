@@ -1,12 +1,3 @@
-"""
-EXIF Metadata & Document Sanitizer
------------------------------------
-An offline desktop tool that strips hidden tracking metadata (GPS
-coordinates, camera models, author names, timestamps) from images,
-PDFs, and Word documents before they're shared. Everything runs
-locally - no network calls, no uploads.
-"""
-
 import threading
 import traceback
 from pathlib import Path
@@ -15,8 +6,10 @@ import customtkinter as ctk
 from tkinter import filedialog, messagebox
 
 from PIL import Image
+
 from pypdf import PdfReader, PdfWriter
 from docx import Document
+
 
 def strip_image_metadata(src_path: Path, dst_path: Path) -> None:
     with Image.open(src_path) as img:
